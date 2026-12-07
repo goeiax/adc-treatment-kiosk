@@ -1298,7 +1298,7 @@ const Kiosk = (() => {
   function tick() {
     if (!K.on) return;
     const st = settings();
-    if (!K.preview && K.mode !== 'saver' && Date.now() - K.lastTouch > (st.idleMin || 2) * 60000) {
+    if (!(K.preview && S.embedded) && K.mode !== 'saver' && Date.now() - K.lastTouch > (st.idleMin || 2) * 60000) {
       if (canSave()) setMode('saver'); else if (K.mode === 'hearts') setMode('dash'); else if (K.tab !== 'perawatan') { K.tab = 'perawatan'; renderDash(); }
     }
     if (K.mode === 'saver' && K.inviting) { K.inviteT++; $('#svBar').style.width = Math.min(100, K.inviteT / INVITE_SECS * 100) + '%'; if (K.inviteT >= INVITE_SECS) { K.inviting = false; renderSaver(); } }
@@ -1320,7 +1320,7 @@ const Kiosk = (() => {
     $('#kStatus').hidden = !!hasLive || K.preview;
     Hearts.setDoctors(mergeDoctors(L.doctors).filter((d) => d.shown));
     if (!hasLive) { saver.hidden = true; player.hidden = true; dash.hidden = true; hearts.hidden = true; renderBand(); return; }
-    if (!K.decided) { K.decided = true; K.mode = (canSave() && !K.preview) ? 'saver' : 'dash'; }
+    if (!K.decided) { K.decided = true; K.mode = (canSave() && !(K.preview && S.embedded)) ? 'saver' : 'dash'; }
     if (K.mode === 'saver' && !canSave()) K.mode = 'dash';
     saver.hidden = K.mode !== 'saver'; player.hidden = K.mode !== 'player'; dash.hidden = K.mode !== 'dash'; hearts.hidden = K.mode !== 'hearts';
     if (K.mode === 'saver') renderSaver(); else { clearTimeout(K.pageTimer); try { sv.pause(); } catch (e) {} }
