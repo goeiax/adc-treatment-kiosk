@@ -1357,6 +1357,7 @@ const Kiosk = (() => {
     const src = blob(v.asset);
     if (sv.getAttribute('data-src') !== src) { sv.setAttribute('data-src', src); sv.poster = blob(v.poster); sv.src = src; }
     applyFit(sv, v, o);
+    if (o === 'v') sv.style.objectFit = 'cover';   // screen saver, vertical layout: zoom the clip to fill the width of the 1080x1260 area (top and bottom are cropped evenly); the player still shows the whole clip
     sv.muted = !st.sound; sv.loop = false; // "ended" must fire even for a single clip, so the invitation can follow it
     // retry muted only if autoplay was refused; a play aborted because the invitation (or another mode) took over stays stopped
     const p = sv.play(); if (p && p.catch) p.catch(() => { if (K.inviting || K.mode !== 'saver') return; sv.muted = true; sv.play().catch(() => {}); });
